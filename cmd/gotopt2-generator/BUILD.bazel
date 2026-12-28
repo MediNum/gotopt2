@@ -10,6 +10,7 @@ go_library(
     visibility = ["//visibility:private"],
     deps = [
         "//pkg/opts",
+        "//pkg/version",
         "@in_gopkg_yaml_v3//:go_default_library",
     ],
 )
@@ -41,4 +42,11 @@ sh_test(
         "//cmd/gotopt2",
         ":gotopt2-generator",
     ],
+)
+
+sh_test(
+    name = "version_test",
+    srcs = ["version_test.sh"],
+    args = ["$(location :gotopt2-generator)"],
+    data = [":gotopt2-generator"],
 )

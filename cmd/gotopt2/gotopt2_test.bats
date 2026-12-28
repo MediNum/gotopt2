@@ -97,3 +97,12 @@ EOF
   [ "${lines[2]}" == "# gotopt2:generated:end" ]
   [ "${#lines[@]}" -eq 3 ]
 }
+
+@test "Version" {
+  run "${GOTOPT2}" --version
+  echo "${status}"
+  echo "${lines[0]}"
+  [ "${status}" -eq 0 ]
+  [[ "${lines[0]}" =~ ^gotopt2\ version\ .+$ ]]
+  [ "${#lines[@]}" -eq 1 ]
+}

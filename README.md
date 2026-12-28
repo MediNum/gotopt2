@@ -139,6 +139,10 @@ If you prefer to avoid the dependency on `gotopt2` at runtime or want to avoid d
 
 `gotopt2-generator` reads the identical YAML configuration as `gotopt2`, but instead of evaluating flags directly, it outputs a self-contained Bash function (`parse_args`) that you can embed directly into your scripts or source locally. The generated bash script implements exactly the same parsing logic and variable assignment behavior as `gotopt2`, including `--help` output and default value propagation.
 
+`gotopt2-generator` accepts `--shell` to select the shell to generate code for
+(`bash` by default, or `fish`), and `--version` to print its version and exit
+with code 0.
+
 ### Generator Example
 
 ```console
@@ -238,6 +242,21 @@ no flag settings end up polluting the command line.
 
 There is an implicit flag `--help` which prints the usage, based on the
 information provided in the configuration.
+
+There is also an implicit flag `--version` which prints the version of the
+binary and exits with code 0. It is answered before the configuration is read,
+so it needs no configuration on stdin. For that reason a configuration cannot
+define a flag named `version`.
+
+When built from source, the version is `dev`. Release builds can embed a
+version at link time:
+
+```console
+go build -ldflags "-X github.com/filmil/gotopt2/pkg/version.Version=v2.9.0" ./cmd/gotopt2
+```
+
+Installing with `go install github.com/filmil/gotopt2/...@v2.9.0` records the
+module version automatically.
 
 | Config Element | Child Elements | Description |
 | -- | -- | -- |

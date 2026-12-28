@@ -10,6 +10,7 @@ import (
 	"text/template"
 
 	"github.com/filmil/gotopt2/pkg/opts"
+	"github.com/filmil/gotopt2/pkg/version"
 )
 
 //go:embed parser.sh.tmpl parser.fish.tmpl
@@ -17,7 +18,13 @@ var tmplFS embed.FS
 
 func main() {
 	shell := flag.String("shell", "bash", "The shell to generate code for (bash, fish)")
+	showVersion := flag.Bool("version", false, "Print version information and exit")
 	flag.Parse()
+
+	if *showVersion {
+		fmt.Println(version.String("gotopt2-generator"))
+		return
+	}
 
 	if err := run(os.Stdin, *shell, os.Stdout); err != nil {
 		if err == flag.ErrHelp {

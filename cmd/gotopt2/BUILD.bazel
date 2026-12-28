@@ -9,7 +9,10 @@ go_library(
     srcs = ["main.go"],
     importpath = "github.com/filmil/gotopt2/cmd/gotopt2",
     visibility = ["//visibility:private"],
-    deps = ["//pkg/opts"],
+    deps = [
+        "//pkg/opts",
+        "//pkg/version",
+    ],
 )
 
 go_test(
